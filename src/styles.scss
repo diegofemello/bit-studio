@@ -1,0 +1,21 @@
+// Global: o que era <helmet> no template <x-dc>.
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #141413;
+}
+
+a {
+  color: #f9bb13;
+
+  &:hover { color: #fcdd98; }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb {
+  background: #33312e;
+  border-radius: 5px;
+}
+
+input { outline: none; }

@@ -1,0 +1,1 @@
+<linearGradient id="gradient_0" gradientUnits="userSpaceOnUse" x1="574.18903" y1="-17.5376" x2="382.76199" y2="1031.33"><stop offset="0" stop-color="#0A090A"></stop><stop offset="1" stop-color="#292A28"></stop></linearGradient>

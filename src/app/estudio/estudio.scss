@@ -1,0 +1,285 @@
+// app/estudio/estudio.scss — o que era `style=` fixo no template <x-dc>.
+//
+// A regra da tradução: estilo que NÃO dependia do estado saiu do HTML e veio
+// para cá com nome; estilo que dependia (chip ligado, camada selecionada,
+// olho aberto) continua vindo como string de renderVals(), porque é lá que a
+// decisão mora. Misturar os dois — parte em CSS, parte em string — é o que faz
+// um painel ficar com duas fontes de verdade para a mesma cor.
+
+.estudio {
+  display: flex;
+  height: 100vh;
+  background: #141413;
+  color: #edeae2;
+  font-family: Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.palco {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.palco-svg {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 16px 8px;
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.marca {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.marca-texto {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  span { color: #f9bb13; }
+}
+
+.topo-direita {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.btn-zoom {
+  background: #232220;
+  border: 1px solid #33312e;
+  color: #edeae2;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-zoom-pct {
+  color: #8b877e;
+  width: auto;
+  padding: 0 9px;
+  font-size: 11.5px;
+  // O botão do zoom nunca teve line-height no estúdio antigo — os dois vizinhos
+  // (− e +) tinham. Juntá-los numa classe só herdou o `line-height: 1` para
+  // este, e a captura viu: 194 pixels mudados numa caixa de 30×10, em todos os
+  // 68 quadros, sempre aqui. Era o "100%" subindo dois pixels.
+  line-height: normal;
+}
+
+.anim-chips {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.painel {
+  width: 324px;
+  background: #1c1b1a;
+  border-left: 1px solid #2a2926;
+  overflow-y: auto;
+  padding: 16px 16px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.secao {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8b877e;
+  margin-bottom: 8px;
+}
+
+.secao-curta { margin-bottom: 4px; }
+
+.linha-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.linha-centro { align-items: center; gap: 8px; }
+.linha-gap { display: flex; gap: 8px; }
+.espaco-acima { margin-top: 8px; }
+.espaco-curto { margin-top: 6px; }
+
+.dica {
+  font-size: 11.5px;
+  color: #8b877e;
+  line-height: 1.45;
+  margin-top: 9px;
+  text-wrap: pretty;
+}
+
+.dica-curta { font-size: 11px; margin-top: 8px; }
+
+.nota {
+  font-size: 11px;
+  color: #6b675e;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.rotulo-largo {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #6b6862;
+  width: 100%;
+}
+
+.arvore {
+  margin-top: 9px;
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #2a2926;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.btn-primario {
+  background: #f9bb13;
+  color: #141413;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-secundario {
+  background: #2a2926;
+  border: 1px solid #3a3835;
+  color: #edeae2;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-perigo {
+  @extend .btn-secundario;
+  color: #c97064;
+}
+
+.btn-reset {
+  background: none;
+  border: 1px solid #3a3835;
+  color: #8b877e;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-olho {
+  background: none;
+  border: none;
+  color: #8b877e;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 1px 4px;
+}
+
+.linha-pose {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.campo {
+  flex: 1;
+  background: #141413;
+  border: 1px solid #33312e;
+  border-radius: 8px;
+  color: #edeae2;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.campo-dur {
+  width: 44px;
+  background: #141413;
+  border: 1px solid #33312e;
+  border-radius: 6px;
+  color: #edeae2;
+  padding: 4px 6px;
+  font-size: 12px;
+  text-align: center;
+  outline: none;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #232220;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.fila-nome {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #edeae2;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.fila-nome-texto { flex: 1; font-size: 12.5px; }
+.unidade { font-size: 10.5px; color: #6b675e; }
+
+.btn-mais {
+  background: #2e2c29;
+  border: 1px solid #3a3835;
+  color: #f9bb13;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.btn-x {
+  background: none;
+  border: none;
+  color: #6b675e;
+  cursor: pointer;
+  font-size: 14px;
+}

@@ -1,0 +1,192 @@
+<!--
+  app/estudio/estudio.html — o painel, traduzido do template <x-dc>.
+
+  A tradução é de sintaxe, não de desenho: `sc-for` virou `@for`, `sc-if` virou
+  `@if`, `onClick="{{ f }}"` virou `(click)="f($event)"` e `style="{{ s }}"`
+  virou `[style]="s"`. Os estilos continuam vindo de renderVals() como STRING,
+  montada em painel.ts — é lá que a cor de um chip ligado é decidida, e mover
+  isso para CSS agora seria reescrever o painel no mesmo passo em que ele muda
+  de framework.
+
+  `vals` é a saída de renderVals(), recalculada uma vez por ciclo pelo
+  componente — o mesmo ponto em que o React a recalculava por render.
+-->
+<div class="estudio">
+  <div class="palco" [style.background]="vals.stageBg" data-screen-label="Palco">
+    <div class="marca">
+      <div class="marca-texto">BIT <span>STUDIO</span></div>
+    </div>
+
+    <div class="topo-direita">
+      @for (c of vals.bgChips; track $index) {
+        <button (click)="c.on($event)" [title]="c.title" [style]="c.style"></button>
+      }
+      <div style="width:8px"></div>
+      <button (click)="vals.zoomOut($event)" class="btn-zoom">−</button>
+      <button (click)="vals.zoomReset($event)" title="voltar a 100%" class="btn-zoom btn-zoom-pct">{{ vals.zoomPct }}</button>
+      <button (click)="vals.zoomIn($event)" class="btn-zoom">+</button>
+    </div>
+
+    <div #palco class="palco-svg"></div>
+
+    <div class="anim-chips">
+      @for (c of vals.animChips; track $index) {
+        <button (click)="c.on($event)" [style]="c.style">{{ c.label }}</button>
+      }
+    </div>
+  </div>
+
+  <div class="painel" data-screen-label="Painel">
+    <div>
+      <div class="secao">PERSONAGEM</div>
+      <div class="linha-chips">
+        @for (c of vals.rigChips; track $index) {
+          <button (click)="c.on($event)" [title]="c.title" [style]="c.style">{{ c.label }}</button>
+        }
+      </div>
+    </div>
+
+    <div>
+      <div class="secao">MODO DE EDIÇÃO</div>
+      <div class="linha-chips linha-centro">
+        @for (c of vals.modeChips; track $index) {
+          <button (click)="c.on($event)" [style]="c.style">{{ c.label }}</button>
+        }
+        <button (click)="vals.resetScale($event)" title="zerar proporções" class="btn-reset">reset</button>
+      </div>
+      <div class="dica">{{ vals.hint }}</div>
+    </div>
+
+    <div>
+      <div class="secao">EDITOR SVG</div>
+      <div class="linha-chips">
+        <button (click)="vals.toggleEditor($event)" [style]="vals.editorStyle">{{ vals.editorLabel }}</button>
+        @if (vals.editorOn) {
+          <button (click)="vals.edSave($event)" class="btn-primario">Salvar</button>
+          <button (click)="vals.edDownload($event)" class="btn-secundario">Baixar SVG</button>
+          <button (click)="vals.edDiscard($event)" class="btn-perigo">Descartar edições</button>
+          <button (click)="vals.edRestore($event)" class="btn-perigo">Restaurar original</button>
+        }
+      </div>
+
+      @if (vals.editorOn) {
+        <div class="linha-chips espaco-acima">
+          @for (c of vals.edModeChips; track $index) {
+            <button (click)="c.on($event)" [style]="c.style">{{ c.label }}</button>
+          }
+        </div>
+        <div class="linha-chips linha-centro espaco-curto">
+          <span class="rotulo-largo">TRANSFORMAR PEÇA</span>
+          @for (c of vals.edXformChips; track $index) {
+            <button (click)="c.on($event)" [title]="c.title" [style]="c.style">{{ c.label }}</button>
+          }
+        </div>
+        <div class="dica dica-curta">{{ vals.edHint }}</div>
+        <div class="arvore">
+          @for (L of vals.edLayerRows; track $index) {
+            <div [style]="L.linha">
+              <span [style]="L.swatch"></span>
+              <button (click)="L.onSelect($event)" [style]="L.style">{{ L.label }}</button>
+              <button (click)="L.onVis($event)" title="mostrar/ocultar" class="btn-olho">{{ L.eye }}</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <div class="secao">COMPORTAMENTO</div>
+      <div class="linha-gap">
+        <button (click)="vals.toggleWag($event)" [style]="vals.wagStyle">Cauda balançando</button>
+        <button (click)="vals.toggleHideTail($event)" [style]="vals.hideTailStyle">Ocultar cauda</button>
+        <button (click)="vals.toggleBlink($event)" [style]="vals.blinkStyle">Piscar</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="secao">PROFUNDIDADE</div>
+      <div class="linha-gap">
+        @for (c of vals.depthChips; track $index) {
+          <button (click)="c.on($event)" [style]="c.style">{{ c.label }}</button>
+        }
+      </div>
+    </div>
+
+    <div>
+      <div class="secao">EXPRESSÕES</div>
+      <div class="linha-chips">
+        @for (c of vals.exprChips; track $index) {
+          <button (click)="c.on($event)" [style]="c.style">{{ c.label }}</button>
+        }
+      </div>
+    </div>
+
+    @if (vals.temRoupa) {
+      <div>
+        <div class="secao">ROUPA</div>
+        <div class="linha-chips">
+          @for (c of vals.roupaChips; track $index) {
+            <button (click)="c.on($event)" [style]="c.style">{{ c.label }}</button>
+          }
+        </div>
+      </div>
+    }
+
+    <div>
+      <div class="secao">MÃOS</div>
+      <div class="linha-gap">
+        <button (click)="vals.toggleHandL($event)" [style]="vals.handLStyle">{{ vals.handLLabel }}</button>
+        <button (click)="vals.toggleHandR($event)" [style]="vals.handRStyle">{{ vals.handRLabel }}</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="secao">POSES</div>
+      <div class="linha-pose">
+        <input [value]="vals.poseName" (input)="vals.onPoseName($event)" placeholder="nome da pose" class="campo" />
+        <button (click)="vals.savePose($event)" class="btn-primario">Salvar</button>
+      </div>
+      <div class="coluna">
+        @for (p of vals.poseRows; track $index) {
+          <div class="fila">
+            <button (click)="p.apply($event)" class="fila-nome">{{ p.name }}</button>
+            <button (click)="p.addSeq($event)" title="adicionar à sequência" class="btn-mais">+</button>
+            <button (click)="p.del($event)" class="btn-x">×</button>
+          </div>
+        }
+      </div>
+      <button (click)="vals.resetPose($event)" class="btn-secundario espaco-acima">Voltar à T-pose</button>
+    </div>
+
+    <div>
+      <div class="secao secao-curta">SEQUÊNCIA (POSES → ANIMAÇÃO)</div>
+      <div class="nota">Adicione poses com o botão + e ajuste a duração de cada transição.</div>
+      <div class="coluna">
+        @for (s of vals.seqRows; track $index) {
+          <div class="fila">
+            <span class="fila-nome-texto">{{ s.name }}</span>
+            <input [value]="s.dur" (input)="s.onDur($event)" class="campo-dur" />
+            <span class="unidade">s</span>
+            <button (click)="s.del($event)" class="btn-x">×</button>
+          </div>
+        }
+      </div>
+      <div class="linha-gap espaco-acima">
+        <button (click)="vals.playSeq($event)" [style]="vals.seqPlayStyle">▶ Tocar sequência</button>
+        <button (click)="vals.clearSeq($event)" class="btn-secundario">Limpar</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="secao">EXPORTAR</div>
+      <div class="linha-chips">
+        @for (c of vals.exportChips; track $index) {
+          <button (click)="c.on($event)" class="btn-secundario">{{ c.label }}</button>
+        }
+      </div>
+      <div class="nota espaco-acima">
+        Lottie (.json) reproduz o rig com parenting e keyframes reais — teste em lottiefiles.com/preview.
+      </div>
+    </div>
+  </div>
+</div>
